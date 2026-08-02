@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Miner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ground" aria-hidden="true">
+  <div class="grass-strip"></div>
+  <div class="dirt-strip"></div>
+</div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Crafting Table Academy</div>
+    <h1><span class="pickaxe">⛏️</span> MATH MINER</h1>
+    <p>Pick a tool, break the block, solve the problem, level up.</p>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: controls + problem -->
+    <div class="panel mc-panel">
+      <div class="health-row">
+        <p class="section-label" style="margin:0 0 8px;">❤️ Health</p>
+        <div class="hearts" id="heartsRow">
+          <img class="heart" src="heart.png" alt="heart">
+          <img class="heart" src="heart.png" alt="heart">
+          <img class="heart" src="heart.png" alt="heart">
+        </div>
+      </div>
+
+      <p class="section-label">Choose your tool</p>
+      <div class="chip-row" id="opRow" role="group" aria-label="Choose operation">
+        <button class="chip chip-wood" data-op="add">🪵 Addition</button>
+        <button class="chip chip-stone" data-op="sub">🪨 Subtraction</button>
+        <button class="chip chip-iron" data-op="mul">⚙️ Multiplication</button>
+        <button class="chip chip-diamond" data-op="div">💎 Division</button>
+        <button class="chip chip-enchanted" data-op="random">✨ Random</button>
+      </div>
+
+      <p class="section-label">Choose your world</p>
+      <div class="diff-row" id="diffRow" role="group" aria-label="Choose difficulty">
+        <button class="chip" data-diff="easy">🌳 Overworld (0–5)</button>
+        <button class="chip" data-diff="medium">🔥 Nether (0–10)</button>
+        <button class="chip" data-diff="hard">🌌 The End (0–15)</button>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="timerToggle"><span>⏳ Speedrun mode (15s)</span></label>
+        <label class="toggle"><input type="checkbox" id="soundToggle" checked><span>🔊 Sound</span></label>
+        <label class="toggle"><input type="checkbox" id="musicToggle"><span>🎵 Music</span></label>
+      </div>
+      <audio id="bgMusic" src="background-music.mp3" loop preload="none"></audio>
+      <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+      <audio id="correctSound" src="correct-answer.mp3" preload="auto"></audio>
+      <audio id="wrongSound" src="wrong-answer.mp3" preload="auto"></audio>
+
+      <button class="generate-btn mc-button" id="generateBtn">⛏️ MINE A NEW BLOCK</button>
+
+      <div class="problem-card">
+        <div class="timer-bar-wrap" id="timerBarWrap"><div class="timer-bar" id="timerBar"></div></div>
+        <div class="problem" id="problemDisplay"><span class="placeholder">Mine a block to get your first problem!</span></div>
+        <div class="answer-row">
+          <label for="answerInput" class="visually-hidden">Your answer</label>
+          <input type="number" id="answerInput" placeholder="?" inputmode="numeric" disabled>
+          <button class="check-btn mc-button" id="checkBtn" disabled>CHECK</button>
+        </div>
+        <div class="sub-row">
+          <button class="hint-btn mc-button" id="hintBtn" disabled>📖 ASK VILLAGER</button>
+        </div>
+        <button class="mc-button respawn-btn" id="respawnBtn" style="display:none;">🔄 RESPAWN</button>
+        <div class="feedback" id="feedback"></div>
+        <div class="hint-text" id="hintText"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: xp + inventory -->
+    <div class="panel mc-panel">
+      <p class="section-label" style="margin:0 0 12px;">🎒 Inventory &amp; XP</p>
+      <div class="stat-grid">
+        <div class="stat mc-slot-flat"><div class="num" id="scoreStat">0/0</div><div class="lbl">Blocks Mined</div></div>
+        <div class="stat mc-slot-flat"><div class="num" id="streakStat">0</div><div class="lbl">Combo</div></div>
+        <div class="stat mc-slot-flat"><div class="num" id="bestStat">0</div><div class="lbl">Best Combo</div></div>
+        <div class="stat mc-slot-flat"><div class="num" id="missionStat">0</div><div class="lbl">Levels Reached</div></div>
+      </div>
+
+      <div class="xp-bar-wrap">
+        <div class="xp-level" id="xpLevel">Lv 0</div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+
+      <div class="inventory-grid" id="inventoryGrid" aria-hidden="true">
+        <div class="inventory-slot"></div><div class="inventory-slot"></div><div class="inventory-slot"></div>
+        <div class="inventory-slot"></div><div class="inventory-slot"></div><div class="inventory-slot"></div>
+        <div class="inventory-slot"></div><div class="inventory-slot"></div><div class="inventory-slot"></div>
+      </div>
+      <p class="mission-caption">Get 5 correct in a row to level up, mine loot, and heal a heart! 3 wrong answers and it's game over.</p>
+    </div>
+  </div>
+
+  <footer>Built for young crafters · works great on phones and tablets</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
